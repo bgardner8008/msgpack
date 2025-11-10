@@ -101,14 +101,14 @@ func decodeSliceValue(d *Decoder, v reflect.Value) error {
 		v.Set(v.Slice(0, v.Cap()))
 	}
 
-	noLimit := d.flags&disableAllocLimitFlag != 1
+	noLimit := d.flags&disableAllocLimitFlag != 0
 
 	if noLimit && n > v.Len() {
 		v.Set(growSliceValue(v, n, noLimit))
 	}
 
 	for i := 0; i < n; i++ {
-		if !noLimit && i >= v.Len() {
+		if noLimit && i >= v.Len() {
 			v.Set(growSliceValue(v, n, noLimit))
 		}
 
